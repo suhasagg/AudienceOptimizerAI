@@ -218,84 +218,84 @@ See [production readiness and threat model](docs/production-readiness.md). The p
 
 ## Google Ads engineering — repository-specific visual design gallery
 
-Existing multi-objective segment optimizer, graph retrieval and independent approval. The following ten diagrams are independent design proposals, not claims of implemented Google connectors or measured performance. Conceptual data inputs: Google Ads campaign reports, GA4 aggregate outcomes, BigQuery segment features.
+Constrained audience allocation. Existing Neo4j-capable graph retrieval, deterministic optimizer and independent approval ledger; proposed Ads planning on aggregate features. The ten diagrams below are independent conceptual proposals; they do not claim Google integration, deployment, measured results or affiliation.
 
-### 01. Optimization pipeline
+### 01. Allocation architecture
 
-![AudienceOptimizerAI: Optimization pipeline](docs/graphics/google-ads/01-system-architecture.svg)
+![AudienceOptimizerAI: Allocation architecture](docs/graphics/google-ads/01-system-architecture.svg)
 
-**What this graphic shows:** The deterministic optimizer consumes synthetic aggregate segment features and explicit objective weights. The proposed Google adapter supplies authorized inputs, not direct control of auctions.
+**Concept and architecture.** Graph and policy branches meet before numerical allocation; LLM only explains.
 
-**Reading the diagram:** Business weights → segment graph snapshot → policy constraints → solve allocation → review plan. The flow represents proposed processing or decision dependencies, not external API execution.
+**How to read it.** Branches represent separate inputs or analyses that must be reconciled at the downstream stage. Components: Objective weights; Graph overlap retrieval; Consent and risk policy; Constrained optimizer; Stress test and review.
 
 ### 02. Segment overlap graph
 
 ![AudienceOptimizerAI: Segment overlap graph](docs/graphics/google-ads/02-knowledge-graph.svg)
 
-**What this graphic shows:** Overlap edges constrain deduplicated reach estimates. Evidence and policy nodes explain why a segment is included or excluded.
+**Concept and architecture.** Overlap edges constrain double-counted reach; no implied cross-account identities.
 
-**Reading the diagram:** Allocation plan · Segment · Overlap edge · Evidence fact · Objective · Consent policy. Links are conceptual associations; use the accompanying text for direction and semantics.
+**How to read it.** Nodes represent domain entities; links are proposed dependencies or associations. Components: Loyal segment; High-intent segment; New prospects; Win-back segment; Premium segment; Evidence record.
 
-### 03. Solver agent coordination
+### 03. Optimization objective
 
-![AudienceOptimizerAI: Solver agent coordination](docs/graphics/google-ads/03-agent-workflow.svg)
+![AudienceOptimizerAI: Optimization objective](docs/graphics/google-ads/03-agent-workflow.svg)
 
-**What this graphic shows:** Join graph and policy outputs before solving. A numeric optimizer rather than LLM text enforces budget and overlap constraints; the evaluator recomputes results.
+**Concept and architecture.** Explicit weights govern a deterministic objective; inspect tradeoffs rather than claim a full Pareto frontier.
 
-**Reading the diagram:** Request → graph specialist / parallel alternative: policy specialist → constrained solver → evaluator → independent review. The flow represents proposed processing or decision dependencies, not external API execution.
+**How to read it.** Compare the distinct criteria or scenarios; cells are not numerical measurements. Components: Revenue proxy; Reach proxy; Cost penalty; Fatigue penalty; Risk ceiling; Budget constraint.
 
-### 04. Objective tradeoff surface
+### 04. Feasible plan selection
 
-![AudienceOptimizerAI: Objective tradeoff surface](docs/graphics/google-ads/04-data-pipeline.svg)
+![AudienceOptimizerAI: Feasible plan selection](docs/graphics/google-ads/04-data-pipeline.svg)
 
-**What this graphic shows:** Model the tradeoff among reach, cost, contribution and fatigue; report feasible alternatives, not a guaranteed global business optimum.
+**Concept and architecture.** Infeasible candidates are excluded before scoring.
 
-**Reading the diagram:** Reach objective · Contribution objective · Fatigue penalty · Spend limit · Risk constraint. Links are conceptual associations; use the accompanying text for direction and semantics.
+**How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Candidate allocations; Budget feasibility; Consent eligibility; Overlap correction; Score and select.
 
-### 05. Allocation feasibility checks
+### 05. Scenario stress testing
 
-![AudienceOptimizerAI: Allocation feasibility checks](docs/graphics/google-ads/05-governance.svg)
+![AudienceOptimizerAI: Scenario stress testing](docs/graphics/google-ads/05-governance.svg)
 
-**What this graphic shows:** Recompute budget and policy limits on candidate allocations. Reject violations before generating optional grounded explanations.
+**Concept and architecture.** Recompute outcomes with perturbed parameters and review constraint robustness.
 
-**Reading the diagram:** Proposed spend → budget cap → overlap adjustment → risk/consent → feasible plan. The flow represents proposed processing or decision dependencies, not external API execution.
+**How to read it.** Branches represent separate inputs or analyses that must be reconciled at the downstream stage. Components: Chosen plan; Low response; High fatigue; Overlap uncertainty; Worst-case review.
 
-### 06. Independent approval ledger
+### 06. Approval ledger
 
-![AudienceOptimizerAI: Independent approval ledger](docs/graphics/google-ads/06-evaluation.svg)
+![AudienceOptimizerAI: Approval ledger](docs/graphics/google-ads/06-evaluation.svg)
 
-**What this graphic shows:** Bind the reviewer decision to the exact plan and graph revision. Approval only exports a simulation plan; no Google Ads write endpoint is introduced.
+**Concept and architecture.** Approval authorizes a simulation export only; no real ads mutation.
 
-**Reading the diagram:** Plan hash → evidence revision → reviewer identity → approve or reject → simulation export. The flow represents proposed processing or decision dependencies, not external API execution.
+**How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Draft; Evaluated; Pending independent review; Approved export or rejected; Audit digest.
 
-### 07. Audience allocation example
+### 07. Google aggregate feature contract
 
-![AudienceOptimizerAI: Audience allocation example](docs/graphics/google-ads/07-use-case.svg)
+![AudienceOptimizerAI: Google aggregate feature contract](docs/graphics/google-ads/07-use-case.svg)
 
-**What this graphic shows:** Illustrative allocation balances reach and contribution while respecting shared audience membership assumptions. It does not claim a realized increase in conversions.
+**Concept and architecture.** Normalize currency, cost micros, date and segment definitions; use only authorized aggregates.
 
-**Reading the diagram:** High-intent segment → shared loyalty segment → deduplicate reach → allocate limited budget → compare alternatives. The flow represents proposed processing or decision dependencies, not external API execution.
+**How to read it.** The rows separate source inputs from proposed normalization and analysis outputs. Components: Ads cost reports; GA4 conversions; BigQuery segment features; Stable segment mapping; Normalized feature snapshot; Optimizer.
 
-### 08. Google segment data contracts
+### 08. Objective sensitivity
 
-![AudienceOptimizerAI: Google segment data contracts](docs/graphics/google-ads/08-cloud-deployment.svg)
+![AudienceOptimizerAI: Objective sensitivity](docs/graphics/google-ads/08-cloud-deployment.svg)
 
-**What this graphic shows:** The proposed integration maps segment-level aggregate measures where supported; absent overlap data must be explicitly modeled or treated as unknown.
+**Concept and architecture.** Compare separately configured objective profiles on identical input; no claimed actual uplift.
 
-**Reading the diagram:** Campaign aggregate → feature normalization → overlap evidence → optimizer graph → plan export. The flow represents proposed processing or decision dependencies, not external API execution.
+**How to read it.** Compare the distinct criteria or scenarios; cells are not numerical measurements. Components: Reach-first weights; ROAS-first weights; Retention-first weights; Budget-constrained plan; Fatigue-constrained plan; Review tradeoffs.
 
-### 09. Optimization failure modes
+### 09. Overlap-aware decision example
 
-![AudienceOptimizerAI: Optimization failure modes](docs/graphics/google-ads/09-domain-controls.svg)
+![AudienceOptimizerAI: Overlap-aware decision example](docs/graphics/google-ads/09-domain-controls.svg)
 
-**What this graphic shows:** Infeasible or unverifiable plans must abstain. Record conflicting constraints, stale revisions and unknown inputs rather than silently relaxing safety limits.
+**Concept and architecture.** Shared reach informs plan feasibility; the proposal is reviewed independently.
 
-**Reading the diagram:** Infeasible budget · Missing overlap · Stale evidence · Conflicting objective · Denied consent. Links are conceptual associations; use the accompanying text for direction and semantics.
+**How to read it.** Nodes represent domain entities; links are proposed dependencies or associations. Components: Proposed allocation; Segment A; Segment B; Shared reach; Budget cap; Approved plan.
 
-### 10. Solver evaluation plan
+### 10. Optimizer regression suite
 
-![AudienceOptimizerAI: Solver evaluation plan](docs/graphics/google-ads/10-domain-validation.svg)
+![AudienceOptimizerAI: Optimizer regression suite](docs/graphics/google-ads/10-domain-validation.svg)
 
-**What this graphic shows:** Measure objective recomputation and constraint satisfaction under synthetic sensitivity cases. No empirical Google Ads optimization performance is claimed.
+**Concept and architecture.** Check objective recomputation and independent approval integrity.
 
-**Reading the diagram:** Known feasible fixture → constraint replay → perturb weights → stress-test overlap → release gate. The flow represents proposed processing or decision dependencies, not external API execution.
+**How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Exact small fixture; Budget conservation; Overlap monotonicity; Invalid policy test; Replay approved plan.
