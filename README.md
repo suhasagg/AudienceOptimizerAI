@@ -8,19 +8,55 @@ A runnable, production-oriented reference implementation for marketing audience 
 
 ```mermaid
 flowchart TD
-    A[Marketing brief and objective weights] --> B[Authenticated API]
-    B --> C[Load tenant graph snapshot]
-    C --> D[GraphRAG retrieval specialist]
-    C --> E[Policy specialist]
-    D --> F[Join and constrained optimizer]
+    A["Audience Optimization Studio"] --> B["FastAPI Gateway: authentication, RBAC, idempotency"]
+    B --> C["LangGraph: tenant graph snapshot"]
+    C --> D["GraphRAG specialist: multi-hop retrieval"]
+    C --> E["Policy specialist: consent, risk, fatigue"]
+    D --> F["Join: multi-objective constrained optimizer"]
     E --> F
-    F --> G[Recompute metrics and stress test]
-    G --> H[Grounded explanation]
-    H --> I[Durable plan and audit ledger]
-    I --> J{Independent human decision}
-    J -->|Approve| K[Simulation export]
-    J -->|Reject| L[Rejected plan]
+    F --> G["Evaluator and scenario simulator"]
+    G --> H["Grounded explanation: optional LLM"]
+    H --> I["Durable plan and audit ledger"]
+    I --> J{"Independent human approval"}
+    J -->|Approve| K["Approved audience plan: simulation export"]
+    J -->|Reject| L["Rejected plan"]
+    classDef blue fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef teal fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef purple fill:#ede9fe,stroke:#8b5cf6,color:#3b0764
+    classDef amber fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef green fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A,B,F blue
+    class D,E teal
+    class C,H purple
+    class G,J amber
+    class K green
 ```
+
+### GraphRAG audience knowledge graph
+
+```mermaid
+flowchart TD
+    DS["Tenant dataset"] -->|HAS_SEGMENT| L["Loyal customers"]
+    DS -->|HAS_SEGMENT| H["High-intent audience"]
+    DS -->|HAS_SEGMENT| P["Premium product explorers"]
+    DS -->|HAS_SEGMENT| N["New prospects"]
+    DS -->|HAS_SEGMENT| W["Win-back audience"]
+    L ---|OVERLAPS 24%| H
+    H ---|OVERLAPS 38%| P
+    N ---|OVERLAPS 15%| H
+    L ---|OVERLAPS 12%| W
+    L -->|SUPPORTED_BY| F["Evidence: synthetic CRM fact"]
+    L -->|HAS_TAG| T["Retention topic"]
+    F -->|ABOUT| T
+    classDef segment fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef evidence fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef topic fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    class L,H,P,N,W segment
+    class F evidence
+    class T topic
+```
+
+Illustrative subgraph based on the synthetic dataset. Overlap relationships connect the actual segment pairs in the fixture.
 
 ```mermaid
 erDiagram
@@ -29,6 +65,57 @@ erDiagram
     SEGMENT ||--o{ FACT : SUPPORTED_BY
     FACT }o--|| TOPIC : ABOUT
 ```
+
+### Multi-objective optimization weights
+
+```mermaid
+pie showData
+    title Configurable default objective weights (%)
+    "Conversion optimization" : 45
+    "Audience reach" : 30
+    "Cost efficiency" : 15
+    "Safety and fatigue reduction" : 10
+```
+
+| Objective | Weight | Relative weight |
+|---|---:|---|
+| Conversion | 45% | █████████ |
+| Reach | 30% | ██████ |
+| Efficiency | 15% | ███ |
+| Safety | 10% | ██ |
+
+### Sample optimization results
+
+```mermaid
+flowchart TD
+    A["Synthetic optimization results"] --> B["Allocated budget: $1,000"]
+    A --> C["Estimated reach: 100,510"]
+    A --> D["Forecast conversions: 927"]
+    A --> E["Optimization utility: 89.0 / 100"]
+    classDef metric fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef score fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class B,C,D metric
+    class E score
+```
+
+### Recommended audience allocation
+
+```mermaid
+pie showData
+    title Recommended budget allocation (USD)
+    "New prospects" : 500
+    "Premium product explorers" : 300
+    "Loyal customers" : 200
+```
+
+| Audience | Budget | Share | Allocation |
+|---|---:|---:|---|
+| New prospects | $500 | 50% | ██████████ |
+| Premium product explorers | $300 | 30% | ██████ |
+| Loyal customers | $200 | 20% | ████ |
+| **Total** | **$1,000** | **100%** | |
+
+These values are rounded from the [executed synthetic example](docs/example-result.json), not measured campaign outcomes. All charts are native GitHub Mermaid diagrams; numeric tables provide a text fallback.
 
 ## Quickstart
 
