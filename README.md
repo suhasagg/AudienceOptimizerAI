@@ -469,3 +469,83 @@ All diagrams are independent proposed adaptations, not live Meta integrations, i
 **Expected outputs, failure handling and validation:** No actual conversion lift or bid performance claim; require controlled validation.
 
 Official references: [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Insights API](https://developers.facebook.com/docs/marketing-api/insights/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/).
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Microsoft Advertising allocation and Customer Insights segment feasibility.** Reuse graph-backed deterministic optimizer, policy specialist, stress tests and independent approval ledger. Add approved aggregate reporting features and segment mappings; no actual campaign activation.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Ad-group allocation planning
+
+![AudienceOptimizerAI: Ad-group allocation planning](docs/graphics/microsoft-azure/01-ad-group-allocation-planning.svg)
+
+**Concept and step-by-step workflow:** Pin candidates and objective weights, retrieve approved overlap evidence and evaluate policy independently, join feasible inputs, optimize and stress-test.
+
+**Diagram reading guide:** Business objective → Segment overlap retrieval; Business objective → Budget and consent policy; Segment overlap retrieval → Deterministic optimizer; Budget and consent policy → Deterministic optimizer; Deterministic optimizer → Stress test. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse existing graph retrieval and optimization workflow; add source-qualified ad-group, campaign and Customer Insights segment references to typed state.
+
+**Expected outputs, failure handling and validation:** Missing overlap or denied scope prevents plan; no proprietary bidding algorithm assumed.
+
+### 02. Shared reach and eligibility graph
+
+![AudienceOptimizerAI: Shared reach and eligibility graph](docs/graphics/microsoft-azure/02-shared-reach-and-eligibility-graph.svg)
+
+**Concept and step-by-step workflow:** Use explicit authorized shared-reach estimates to avoid double-counting and enforce hard constraints before scoring. Segment definition or campaign report totals alone cannot recover overlap.
+
+**Diagram reading guide:** Allocation plan → Segment A; Allocation plan → Segment B; Segment A → Shared reach evidence; Segment B → Shared reach evidence; Shared reach evidence → Budget and purpose constraints. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend existing Neo4j-capable graph with temporal overlap evidence and segment provenance; keep actual membership outside advertising metadata.
+
+**Expected outputs, failure handling and validation:** Validate overlap bounds and missing assumptions; deny unsupported cross-tenant mapping.
+
+### 03. Multi-objective score pipeline
+
+![AudienceOptimizerAI: Multi-objective score pipeline](docs/graphics/microsoft-azure/03-multi-objective-score-pipeline.svg)
+
+**Concept and step-by-step workflow:** Compute weighted objective from explicit source-defined proxies and penalties after hard consent and budget checks. Compare feasible plans, not guaranteed global optimum.
+
+**Diagram reading guide:** Eligible candidate → Revenue proxy; Eligible candidate → Reach proxy; Eligible candidate → Cost and fatigue penalties; Revenue proxy → Deterministic score; Reach proxy → Deterministic score; Cost and fatigue penalties → Deterministic score. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse deterministic scoring and configuration; normalize Microsoft spend, conversion and value definitions with explicit attribution settings.
+
+**Expected outputs, failure handling and validation:** Test score recomputation, zero denominator and deterministic tie-break; no measured ROAS uplift.
+
+### 04. Advertising feature import
+
+![AudienceOptimizerAI: Advertising feature import](docs/graphics/microsoft-azure/04-advertising-feature-import.svg)
+
+**Concept and step-by-step workflow:** Retrieve allowed campaign/ad-group performance and goals, normalize currency, dates, metric definitions and mapping to approved segments, pin revision.
+
+**Diagram reading guide:** Reporting API snapshot → Goal and currency validation; Goal and currency validation → Segment map; Segment map → Feature revision; Feature revision → Optimizer inputs. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Implement read-only Microsoft Advertising adapter and staged feature contract before graph import; retain existing Adobe/Google/Meta context.
+
+**Expected outputs, failure handling and validation:** Reject partial report and mismatched grain; no raw member data.
+
+### 05. Stress-test and independent review
+
+![AudienceOptimizerAI: Stress-test and independent review](docs/graphics/microsoft-azure/05-stress-test-and-independent-review.svg)
+
+**Concept and step-by-step workflow:** Perturb explicit assumptions using same pinned plan, compare constraint slack and objective degradation, bind independent approval to exact reviewed payload.
+
+**Diagram reading guide:** Selected allocation → Lower response scenario; Selected allocation → Overlap uncertainty scenario; Lower response scenario → Review feasibility; Overlap uncertainty scenario → Review feasibility; Review feasibility → Manual export. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse stress evaluator and approval ledger; add Microsoft campaign/ad-group IDs to analysis-only export.
+
+**Expected outputs, failure handling and validation:** Fragile plan flagged or rejected; no live budget update even on approval.
+
+### 06. Optimization regression suite
+
+![AudienceOptimizerAI: Optimization regression suite](docs/graphics/microsoft-azure/06-optimization-regression-suite.svg)
+
+**Concept and step-by-step workflow:** Compare deterministic optimizer with known small fixtures, test hard constraints and role/revision checks, replay output with mocked Microsoft features.
+
+**Diagram reading guide:** Small exhaustive fixture → Budget conservation; Small exhaustive fixture → Consent and overlap; Small exhaustive fixture → Objective replay; Budget conservation → Approval integrity; Consent and overlap → Approval integrity; Objective replay → Approval integrity. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend existing tests for source freshness, attribution compatibility and infeasible candidate set.
+
+**Expected outputs, failure handling and validation:** No actual optimization gain or integration certification; report only tested results.
+
+References: [Microsoft Advertising report types](https://learn.microsoft.com/en-us/advertising/guides/report-types) · [Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/) · [Universal Event Tracking](https://learn.microsoft.com/en-us/advertising/guides/universal-event-tracking).
