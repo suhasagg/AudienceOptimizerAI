@@ -215,3 +215,9 @@ See [production readiness and threat model](docs/production-readiness.md). The p
 
 - [LangGraph StateGraph API](https://reference.langchain.com/python/langgraph/graph/state/StateGraph)
 - [Neo4j Python driver query manual](https://neo4j.com/docs/python-manual/current/query-simple/)
+
+## Google Ads applicability — proposed reference design
+
+![Google Ads audience allocation: proposed architecture and illustrative relationship path](docs/graphics/google-ads-reference.svg)
+
+Optimize hypothetical audience allocation under spend, fatigue and privacy constraints. This graphic describes a **proposed adaptation**, not an implemented or certified Google Ads integration. Google services shown are conceptual integration points. This independent project is not affiliated with or endorsed by Google. Existing implementation and operational limits remain unchanged.
