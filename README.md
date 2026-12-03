@@ -629,3 +629,83 @@ Independent proposed adaptations; no live access, internal Amazon architecture, 
 **Expected outputs, failure handling and validation:** Reject self-approval, stale revision and replay.
 
 References: [Amazon Ads API](https://advertising.amazon.com/about-api) · [Amazon Marketing Cloud](https://advertising.amazon.com/solutions/products/amazon-marketing-cloud).
+
+## Netflix engineering — repository-specific visual gallery
+
+**Streaming inventory planning and constrained promotional allocation.** Reuse deterministic graph optimizer, policy branch, stress tests and independent review ledger. Proposed inventory and objectives are fictional; no ad-serving integration.
+
+Independent proposed adaptations inspired by public engineering writing; no private Netflix access, deployed integration, certification or measured results. Examples use fictional or appropriately licensed data.
+
+### 01. Streaming ad inventory allocation
+
+![AudienceOptimizerAI: Streaming ad inventory allocation](docs/graphics/netflix/01-streaming-ad-inventory-allocation.svg)
+
+**Concept and step-by-step architecture:** Define candidate allocations for hypothetical streaming slots, retrieve allowed aggregate capacity and enforce hard frequency/budget constraints before scoring.
+
+**Diagram reading guide:** Planning brief → Eligible impression capacity; Planning brief → Frequency and budget policy; Eligible impression capacity → Deterministic optimizer; Frequency and budget policy → Deterministic optimizer; Deterministic optimizer → Reviewed plan. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend optimizer inputs with slot inventory, market and device-independent aggregates. Define inventory units and capacity constraints before solving.
+
+**Expected outputs, failure handling and validation:** Missing reach or incompatible units blocks plan; no proprietary ad delivery logic.
+
+### 02. Shared reach correction
+
+![AudienceOptimizerAI: Shared reach correction](docs/graphics/netflix/02-shared-reach-correction.svg)
+
+**Concept and step-by-step architecture:** Use explicit approved aggregate overlap estimate, validate intersection bounds, correct reach rather than add campaign reach blindly.
+
+**Diagram reading guide:** Campaign A → Approved overlap estimate; Campaign B → Approved overlap estimate; Approved overlap estimate → Corrected reach proxy; Corrected reach proxy → Objective input. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse graph overlap feature and typed evidence; add suppression metadata and scenario range for uncertain overlap.
+
+**Expected outputs, failure handling and validation:** Separate totals cannot establish overlap; abstain or use explicit bounded assumption.
+
+### 03. Member-experience objective
+
+![AudienceOptimizerAI: Member-experience objective](docs/graphics/netflix/03-member-experience-objective.svg)
+
+**Concept and step-by-step architecture:** Rank feasible options using explicit weights; reserve hard ad-load and eligibility constraints outside objective tradeoff. Revenue proxy is not realized revenue.
+
+**Diagram reading guide:** Feasible allocation → Revenue proxy; Feasible allocation → Reach proxy; Feasible allocation → Ad-load penalty; Revenue proxy → Weighted score; Reach proxy → Weighted score; Ad-load penalty → Weighted score. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse deterministic score model; introduce synthetic impression price and experience penalty assumptions, with source and units.
+
+**Expected outputs, failure handling and validation:** Test exact score, zero denominator and deterministic tie-break; no claim of actual revenue optimization.
+
+### 04. Pacing feature snapshot
+
+![AudienceOptimizerAI: Pacing feature snapshot](docs/graphics/netflix/04-pacing-feature-snapshot.svg)
+
+**Concept and step-by-step architecture:** Normalize allowed aggregate events to compatible window, campaign and break definitions; validate capacity and pacing metrics before promoting immutable snapshot.
+
+**Diagram reading guide:** Fictional delivery aggregates → Normalize break and time; Normalize break and time → Validate frequency metric; Validate frequency metric → Pin capacity revision; Pin capacity revision → Optimizer inputs. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Add synthetic event report adapter and typed aggregation contract before existing graph importer; do not reconstruct viewer-level frequency from totals.
+
+**Expected outputs, failure handling and validation:** Reject incomplete event windows and incompatible grain; no private Netflix data.
+
+### 05. Live-break robustness test
+
+![AudienceOptimizerAI: Live-break robustness test](docs/graphics/netflix/05-live-break-robustness-test.svg)
+
+**Concept and step-by-step architecture:** Stress-test the same allocation under explicit live-event and fill assumptions, report capacity slack and modeled downside without relaxing hard constraints.
+
+**Diagram reading guide:** Pinned plan → Concurrent demand surge; Pinned plan → Lower fill assumption; Pinned plan → Higher exposure uncertainty; Concurrent demand surge → Feasibility review; Lower fill assumption → Feasibility review; Higher exposure uncertainty → Feasibility review. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse stress evaluator with new streaming inventory fixtures, pin scenario versions and expected unit conversion.
+
+**Expected outputs, failure handling and validation:** No feasible plan if cap fails; no live ad scheduling.
+
+### 06. Manual decision and replay
+
+![AudienceOptimizerAI: Manual decision and replay](docs/graphics/netflix/06-manual-decision-and-replay.svg)
+
+**Concept and step-by-step architecture:** Replay objective and hard constraints, bind reviewer to exact plan digest and source revision, record decision without external effects.
+
+**Diagram reading guide:** Optimized proposal → Recompute constraints; Recompute constraints → Independent reviewer; Independent reviewer → Exact revision approval; Exact revision approval → Manual export. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse approval ledger, simulation-only export and audit model; add fictional campaign/slot identifiers.
+
+**Expected outputs, failure handling and validation:** Reject stale revision, self-approval and replay; no Netflix integration or measured lift.
+
+Public inspiration: [Netflix Technology Blog](https://netflixtechblog.com/behind-the-scenes-building-a-robust-ads-event-processing-pipeline-e4e86caf9249). The diagrams are independent application proposals, not a reproduction of Netflix's architecture.
