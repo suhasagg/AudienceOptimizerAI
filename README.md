@@ -220,6 +220,12 @@ See [production readiness and threat model](docs/production-readiness.md). The p
 
 Constrained audience allocation. Existing Neo4j-capable graph retrieval, deterministic optimizer and independent approval ledger; proposed Ads planning on aggregate features. The ten diagrams below are independent conceptual proposals; they do not claim Google integration, deployment, measured results or affiliation.
 
+### Adaptation strategy for the current repository
+
+The current graph-backed deterministic optimizer, policy specialist, scenario evaluator and approval ledger can remain unchanged in principle. Add a source-normalization adapter and explicit Ads campaign/segment feature schema rather than directly writing budgets.
+
+Google integration references: [Google Ads reporting](https://developers.google.com/google-ads/api/docs/reporting/uireports) · [GA4 Data API](https://developers.google.com/analytics/devguides/reporting/data/v1). These are proposed adapter contracts; live data access and field compatibility must be validated separately.
+
 ### 01. Allocation architecture
 
 ![AudienceOptimizerAI: Allocation architecture](docs/graphics/google-ads/01-system-architecture.svg)
@@ -227,6 +233,12 @@ Constrained audience allocation. Existing Neo4j-capable graph retrieval, determi
 **Concept and architecture.** Graph and policy branches meet before numerical allocation; LLM only explains.
 
 **How to read it.** Branches represent separate inputs or analyses that must be reconciled at the downstream stage. Components: Objective weights; Graph overlap retrieval; Consent and risk policy; Constrained optimizer; Stress test and review.
+
+**Step-by-step workflow:** Normalize objectives and candidate segments. Run graph retrieval and policy analysis in separate branches, join eligible candidates, optimize, stress-test and request independent review.
+
+**How to adapt the current repository:** Extend the existing workflow's state with account-scoped reporting features and campaign IDs; keep the numeric objective inside deterministic optimizer code.
+
+**Outputs, failure handling and validation:** Test join completeness, duplicate segment IDs, infeasible candidate sets and denied-purpose requests.
 
 ### 02. Segment overlap graph
 
@@ -236,6 +248,12 @@ Constrained audience allocation. Existing Neo4j-capable graph retrieval, determi
 
 **How to read it.** Nodes represent domain entities; links are proposed dependencies or associations. Components: Loyal segment; High-intent segment; New prospects; Win-back segment; Premium segment; Evidence record.
 
+**Step-by-step workflow:** Represent segment nodes, overlap edges, source facts and topics. Use explicit shared-reach estimates to constrain aggregate reach rather than add overlapping segment counts.
+
+**How to adapt the current repository:** Reuse Neo4j-capable graph backend and retrieval; add temporal overlap evidence and provenance for approved first-party segment aggregates.
+
+**Outputs, failure handling and validation:** Validate symmetric overlap bounds, missing overlap assumptions and cross-tenant edges; Ads report totals are not membership intersection.
+
 ### 03. Optimization objective
 
 ![AudienceOptimizerAI: Optimization objective](docs/graphics/google-ads/03-agent-workflow.svg)
@@ -243,6 +261,12 @@ Constrained audience allocation. Existing Neo4j-capable graph retrieval, determi
 **Concept and architecture.** Explicit weights govern a deterministic objective; inspect tradeoffs rather than claim a full Pareto frontier.
 
 **How to read it.** Compare the distinct criteria or scenarios; cells are not numerical measurements. Components: Revenue proxy; Reach proxy; Cost penalty; Fatigue penalty; Risk ceiling; Budget constraint.
+
+**Step-by-step workflow:** Compute weighted reach/revenue proxy less costs and fatigue/risk penalties. Apply budget and consent as hard constraints before ranking plans.
+
+**How to adapt the current repository:** Keep existing deterministic objective and parameter weights; extend feature schema with normalized currency and source-defined conversion value proxies.
+
+**Outputs, failure handling and validation:** Test objective recomputation on a tiny exhaustive fixture and show weight tradeoffs, not a guaranteed global optimum or complete Pareto frontier.
 
 ### 04. Feasible plan selection
 
@@ -252,6 +276,12 @@ Constrained audience allocation. Existing Neo4j-capable graph retrieval, determi
 
 **How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Candidate allocations; Budget feasibility; Consent eligibility; Overlap correction; Score and select.
 
+**Step-by-step workflow:** Generate candidate allocations; reject consent failures, cap breaches and excessive fatigue, adjust overlap, score feasible candidates and select under tie-break rules.
+
+**How to adapt the current repository:** Reuse constrained optimizer and policy specialist. Add explicit Google campaign eligibility inputs without enabling budget mutation.
+
+**Outputs, failure handling and validation:** Verify every selected plan satisfies all hard constraints; return no feasible plan rather than weaken restrictions.
+
 ### 05. Scenario stress testing
 
 ![AudienceOptimizerAI: Scenario stress testing](docs/graphics/google-ads/05-governance.svg)
@@ -259,6 +289,12 @@ Constrained audience allocation. Existing Neo4j-capable graph retrieval, determi
 **Concept and architecture.** Recompute outcomes with perturbed parameters and review constraint robustness.
 
 **How to read it.** Branches represent separate inputs or analyses that must be reconciled at the downstream stage. Components: Chosen plan; Low response; High fatigue; Overlap uncertainty; Worst-case review.
+
+**Step-by-step workflow:** Replay chosen plan under lower response, higher fatigue and uncertain overlap. Compare feasibility and objective degradation across perturbations.
+
+**How to adapt the current repository:** Reuse deterministic scenario evaluator and add configurable scenario ranges tied to source revision.
+
+**Outputs, failure handling and validation:** Check worst-case constraint violations, zero-perturbation equality and reproducible stress-test results; flag fragile plans.
 
 ### 06. Approval ledger
 
@@ -268,6 +304,12 @@ Constrained audience allocation. Existing Neo4j-capable graph retrieval, determi
 
 **How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Draft; Evaluated; Pending independent review; Approved export or rejected; Audit digest.
 
+**Step-by-step workflow:** Persist draft and evaluation digest, move to pending review, validate independent reviewer and current revision, record approved simulation export or rejection.
+
+**How to adapt the current repository:** Reuse approval ledger and idempotency keys; bind proposed Ads campaign identifiers and feature revision to plan digest.
+
+**Outputs, failure handling and validation:** Test self-approval, duplicate decision and stale revision; no approved plan calls Google mutate.
+
 ### 07. Google aggregate feature contract
 
 ![AudienceOptimizerAI: Google aggregate feature contract](docs/graphics/google-ads/07-use-case.svg)
@@ -275,6 +317,12 @@ Constrained audience allocation. Existing Neo4j-capable graph retrieval, determi
 **Concept and architecture.** Normalize currency, cost micros, date and segment definitions; use only authorized aggregates.
 
 **How to read it.** The rows separate source inputs from proposed normalization and analysis outputs. Components: Ads cost reports; GA4 conversions; BigQuery segment features; Stable segment mapping; Normalized feature snapshot; Optimizer.
+
+**Step-by-step workflow:** Read compatible campaign-level spend/conversion metrics, GA4 aggregates and approved segment features; normalize cost micros, currency, window and attribution definitions.
+
+**How to adapt the current repository:** Add a separate read-only adapter and feature contract; explicitly map segment IDs, do not use campaign audience reports as individual membership data.
+
+**Outputs, failure handling and validation:** Validate data grain, missing features, currency and snapshot completeness; reconcile totals before graph import.
 
 ### 08. Objective sensitivity
 
@@ -284,6 +332,12 @@ Constrained audience allocation. Existing Neo4j-capable graph retrieval, determi
 
 **How to read it.** Compare the distinct criteria or scenarios; cells are not numerical measurements. Components: Reach-first weights; ROAS-first weights; Retention-first weights; Budget-constrained plan; Fatigue-constrained plan; Review tradeoffs.
 
+**Step-by-step workflow:** Hold data fixed and rerun with alternative objective weights; compare allocation, modeled reach, cost and constraint slack.
+
+**How to adapt the current repository:** Reuse optimizer configuration and stress test interface; expose a structured sensitivity report with separate assumptions per plan.
+
+**Outputs, failure handling and validation:** Check budget conservation and deterministic tie-break; avoid claiming observed ROAS improvement.
+
 ### 09. Overlap-aware decision example
 
 ![AudienceOptimizerAI: Overlap-aware decision example](docs/graphics/google-ads/09-domain-controls.svg)
@@ -292,6 +346,12 @@ Constrained audience allocation. Existing Neo4j-capable graph retrieval, determi
 
 **How to read it.** Nodes represent domain entities; links are proposed dependencies or associations. Components: Proposed allocation; Segment A; Segment B; Shared reach; Budget cap; Approved plan.
 
+**Step-by-step workflow:** Use two synthetic segments with known overlap, budget cap and fatigue constraint. Calculate adjusted reach and select a feasible plan, then submit review.
+
+**How to adapt the current repository:** Map proposed Google campaign references into segment metadata; retain existing simulation-only export and independent review.
+
+**Outputs, failure handling and validation:** Confirm shared reach is not counted twice; show evidence IDs and constraint slack instead of an activation recommendation.
+
 ### 10. Optimizer regression suite
 
 ![AudienceOptimizerAI: Optimizer regression suite](docs/graphics/google-ads/10-domain-validation.svg)
@@ -299,3 +359,10 @@ Constrained audience allocation. Existing Neo4j-capable graph retrieval, determi
 **Concept and architecture.** Check objective recomputation and independent approval integrity.
 
 **How to read it.** Read the sequence from left to right; each stage preserves the relevant evidence or state. Components: Exact small fixture; Budget conservation; Overlap monotonicity; Invalid policy test; Replay approved plan.
+
+**Step-by-step workflow:** Test small exact examples, monotonic overlap constraints, invalid policies, deterministic scoring and review conflicts.
+
+**How to adapt the current repository:** Extend existing optimizer fixtures with mocked Ads reports, schema drift cases and normalization checks.
+
+**Outputs, failure handling and validation:** Record constraint pass rate, score replay and approval integrity; define numeric tolerances and abstain on unsupported features.
+
