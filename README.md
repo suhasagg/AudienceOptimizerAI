@@ -549,3 +549,83 @@ Independent proposed adaptations; no claim of live Microsoft integration, intern
 **Expected outputs, failure handling and validation:** No actual optimization gain or integration certification; report only tested results.
 
 References: [Microsoft Advertising report types](https://learn.microsoft.com/en-us/advertising/guides/report-types) · [Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/) · [Universal Event Tracking](https://learn.microsoft.com/en-us/advertising/guides/universal-event-tracking).
+
+## Amazon / AWS engineering — repository-specific visual gallery
+
+Deterministic graph-backed allocation, policy, stress evaluation and approval ledger adapted to Amazon Ads.
+
+Independent proposed adaptations; no live access, internal Amazon architecture, production certification or measured outcomes. Confirm permissions, API version, data terms and marketplace before implementation.
+
+### 01. Sponsored allocation feasibility
+
+![AudienceOptimizerAI: Sponsored allocation feasibility](docs/graphics/amazon-aws/01-sponsored-allocation-feasibility.svg)
+
+**Concept and step-by-step workflow:** Retrieve eligible reach and hard constraints separately before ranking feasible allocations.
+
+**Diagram reading guide:** Planning brief → Aggregate reach; Planning brief → Budget and inventory; Aggregate reach → Optimizer; Budget and inventory → Optimizer; Optimizer → Scenario review. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Extend typed state with campaign type, profile and independently supplied inventory caps.
+
+**Expected outputs, failure handling and validation:** Missing overlap or denied scope blocks plan.
+
+### 02. Shared reach correction
+
+![AudienceOptimizerAI: Shared reach correction](docs/graphics/amazon-aws/02-shared-reach-correction.svg)
+
+**Concept and step-by-step workflow:** Use explicit overlap estimate, validate bounds, avoid double counting.
+
+**Diagram reading guide:** Campaign A → Permitted AMC overlap; Campaign B → Permitted AMC overlap; Permitted AMC overlap → Corrected reach; Corrected reach → Objective input. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Add aggregate overlap edge with query and suppression metadata to graph backend.
+
+**Expected outputs, failure handling and validation:** Separate totals cannot establish intersection.
+
+### 03. Retail contribution score
+
+![AudienceOptimizerAI: Retail contribution score](docs/graphics/amazon-aws/03-retail-contribution-score.svg)
+
+**Concept and step-by-step workflow:** Compute weighted objective only after hard constraints; attributed sales are not incremental profit.
+
+**Diagram reading guide:** Feasible candidate → Sales proxy; Feasible candidate → Margin and returns; Feasible candidate → Spend penalty; Sales proxy → Deterministic score; Margin and returns → Deterministic score; Spend penalty → Deterministic score. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Extend existing score input with normalized currency and explicit margin assumptions.
+
+**Expected outputs, failure handling and validation:** Replay score and caps; no guaranteed ROAS.
+
+### 04. Ads feature staging
+
+![AudienceOptimizerAI: Ads feature staging](docs/graphics/amazon-aws/04-ads-feature-staging.svg)
+
+**Concept and step-by-step workflow:** Normalize compatible reports and map ASIN/campaign identifiers before promotion.
+
+**Diagram reading guide:** Authorized report → Attribution validation; Attribution validation → Marketplace mapping; Marketplace mapping → Feature revision; Feature revision → Solver inputs. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Add read-only Ads adapter before existing graph import; preserve source digest.
+
+**Expected outputs, failure handling and validation:** Reject partial reports and incompatible grain.
+
+### 05. Robustness fan-out
+
+![AudienceOptimizerAI: Robustness fan-out](docs/graphics/amazon-aws/05-robustness-fan-out.svg)
+
+**Concept and step-by-step workflow:** Stress-test explicit assumptions, report feasibility and modeled downside without relaxing policy.
+
+**Diagram reading guide:** Pinned allocation → Lower response; Pinned allocation → Higher overlap; Pinned allocation → Availability reduction; Lower response → Reviewed downside; Higher overlap → Reviewed downside; Availability reduction → Reviewed downside. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Reuse scenario evaluator and plan digest; add retail-specific assumption fixtures.
+
+**Expected outputs, failure handling and validation:** Return no feasible plan on hard failure.
+
+### 06. Independent allocation approval
+
+![AudienceOptimizerAI: Independent allocation approval](docs/graphics/amazon-aws/06-independent-allocation-approval.svg)
+
+**Concept and step-by-step workflow:** Bind independent review to exact plan and input revision; export only manual proposal.
+
+**Diagram reading guide:** Optimized plan → Numerical replay; Numerical replay → Role and revision; Role and revision → Approval record; Approval record → Manual export. Arrows denote proposed dependencies, not causal proof.
+
+**How to adapt the current repository:** Reuse durable approval ledger, add Amazon campaign references without write capability.
+
+**Expected outputs, failure handling and validation:** Reject self-approval, stale revision and replay.
+
+References: [Amazon Ads API](https://advertising.amazon.com/about-api) · [Amazon Marketing Cloud](https://advertising.amazon.com/solutions/products/amazon-marketing-cloud).
