@@ -366,3 +366,106 @@ Google integration references: [Google Ads reporting](https://developers.google.
 
 **Outputs, failure handling and validation:** Record constraint pass rate, score replay and approval integrity; define numeric tolerances and abstain on unsupported features.
 
+## Meta / Facebook engineering — repository-specific visual gallery
+
+**Meta ad-set allocation and aggregate reach planning.** Reuse existing graph-backed deterministic optimizer, policy branch, scenario evaluator and approval ledger. Add scoped ad-set/placement features and explicit objective parameters; export analysis, not budget writes.
+
+All diagrams are independent proposed adaptations, not live Meta integrations, internal Meta architecture, official affiliation or measured outcomes. Verify API version, app review, permissions and platform terms before implementation.
+
+### 01. Ad-set allocation architecture
+
+![AudienceOptimizerAI: Ad-set allocation architecture](docs/graphics/meta-facebook/01-ad-set-allocation-architecture.svg)
+
+**Concept and step-by-step workflow:** Pin candidate ad sets, retrieve permitted segment overlap and apply policy independently, join feasible inputs, optimize and stress-test.
+
+**Diagram reading guide:** Planning brief → Overlap retrieval; Planning brief → Policy and fatigue; Overlap retrieval → Deterministic optimizer; Policy and fatigue → Deterministic optimizer; Deterministic optimizer → Scenario review. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse existing graph retrieval and policy branches; add Meta account/ad-set IDs and normalized spend inputs to state.
+
+**Expected outputs, failure handling and validation:** Reject missing overlap assumptions and infeasible constraints; no automatic delivery changes.
+
+### 02. Shared reach relationship graph
+
+![AudienceOptimizerAI: Shared reach relationship graph](docs/graphics/meta-facebook/02-shared-reach-relationship-graph.svg)
+
+**Concept and step-by-step workflow:** Model shared approved cohort reach and allocation constraints across ad sets; distinguish reported reach from actual membership.
+
+**Diagram reading guide:** Allocation plan → Ad set A; Allocation plan → Ad set B; Ad set A → Shared cohort; Ad set B → Shared cohort; Allocation plan → Placement group; Allocation plan → Budget cap. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Extend Neo4j-capable graph with ad-set references and overlap provenance from authorized aggregates.
+
+**Expected outputs, failure handling and validation:** Validate overlap bounds; do not add unique reach across placements naively.
+
+### 03. Objective tradeoff matrix
+
+![AudienceOptimizerAI: Objective tradeoff matrix](docs/graphics/meta-facebook/03-objective-tradeoff-matrix.svg)
+
+**Concept and step-by-step workflow:** Score feasible candidates using explicit weights; treat purpose and budget as hard constraints before objective ranking.
+
+**Diagram reading guide:** Independent evaluation dimensions: Reach proxy; Conversion value proxy; Spend penalty; Frequency cap; Risk constraint; Budget slack. No measured values are implied.
+
+**How to adapt the current repository:** Reuse deterministic objective and constraint model; map Meta action values and spend with explicit attribution definitions.
+
+**Expected outputs, failure handling and validation:** Verify score recomputation; no claim of full Pareto frontier or proprietary Meta optimization.
+
+### 04. Placement plan feasibility
+
+![AudienceOptimizerAI: Placement plan feasibility](docs/graphics/meta-facebook/04-placement-plan-feasibility.svg)
+
+**Concept and step-by-step workflow:** Filter denied channels/segments, validate spend cap and overlap correction, rank eligible allocations deterministically.
+
+**Diagram reading guide:** Candidate ad sets → Purpose check → Spend cap → Overlap correction → Score feasible plan. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse existing optimizer/policy specialist; add proposed placement-specific bounds and campaign-budget mode metadata.
+
+**Expected outputs, failure handling and validation:** Return no feasible plan instead of relaxing consent or spend restrictions.
+
+### 05. Frequency and response stress test
+
+![AudienceOptimizerAI: Frequency and response stress test](docs/graphics/meta-facebook/05-frequency-and-response-stress-test.svg)
+
+**Concept and step-by-step workflow:** Replay plan under explicit fatigue, response and overlap perturbations, measure constraint slack and downside of modeled objective.
+
+**Diagram reading guide:** Chosen plan → High frequency; Chosen plan → Lower response; Chosen plan → Overlap uncertainty; High frequency → Reviewed downside; Lower response → Reviewed downside; Overlap uncertainty → Reviewed downside. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse stress-test evaluator; add Meta placement scenario ranges tied to source revision.
+
+**Expected outputs, failure handling and validation:** Test fragile plan and zero perturbation; observed frequency is not causal proof of fatigue.
+
+### 06. Meta feature normalization
+
+![AudienceOptimizerAI: Meta feature normalization](docs/graphics/meta-facebook/06-meta-feature-normalization.svg)
+
+**Concept and step-by-step workflow:** Read allowed spend/action metrics and compatible placement breakdowns; reconcile currency, dates, attribution settings and approved cohort mappings.
+
+**Diagram reading guide:** Ad-set Insights → Placement aggregates → Approved cohort features → Normalize metric grain → Pinned optimizer inputs. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Add separate read-only adapter and typed aggregate feature contract before existing graph import.
+
+**Expected outputs, failure handling and validation:** Reject stale, incompatible or incomplete report; no inference of individual membership.
+
+### 07. Independent allocation review
+
+![AudienceOptimizerAI: Independent allocation review](docs/graphics/meta-facebook/07-independent-allocation-review.svg)
+
+**Concept and step-by-step workflow:** Persist exact candidate allocation and evidence digest, check current revision and independent reviewer, record decision without external effect.
+
+**Diagram reading guide:** Plan generated → Metrics replayed → Pending review → Approve or reject → Simulation export. Arrows denote proposed dependencies or processing order, not proof of causal effects.
+
+**How to adapt the current repository:** Reuse approval ledger and export boundary; attach Meta ad-set identifiers to manual plan proposal.
+
+**Expected outputs, failure handling and validation:** Stale or self-approved plan fails; no Ads mutation even after approval.
+
+### 08. Allocation regression cases
+
+![AudienceOptimizerAI: Allocation regression cases](docs/graphics/meta-facebook/08-allocation-regression-cases.svg)
+
+**Concept and step-by-step workflow:** Build small exact fixtures and mocked Meta reports, compare optimizer scores and constraints, replay approved plan.
+
+**Diagram reading guide:** Independent evaluation dimensions: Budget conservation; Overlap bounds; Feasible solution; Weight sensitivity; Policy refusal; Approval conflict. No measured values are implied.
+
+**How to adapt the current repository:** Extend existing tests and deterministic tie-break checks; separate retrieval quality from optimization accuracy.
+
+**Expected outputs, failure handling and validation:** No actual conversion lift or bid performance claim; require controlled validation.
+
+Official references: [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Insights API](https://developers.facebook.com/docs/marketing-api/insights/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/).
